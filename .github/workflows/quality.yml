@@ -274,7 +274,7 @@ jobs:
       # sbom-action uploads the result as a workflow artifact itself, so there is
       # no separate upload step to keep in sync.
       - name: Generate ${{ matrix.name }} SBOM
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: isu-thesis-${{ matrix.name }}:ci
           format: spdx-json
@@ -334,7 +334,7 @@ jobs:
 
       - name: SonarQube scan
         if: steps.sonar.outputs.enabled == 'true'
-        uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8.3.0
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           # The allowlisted value the check step above resolved, never the raw
